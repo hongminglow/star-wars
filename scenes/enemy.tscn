@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtklpu7dltimy"]
+
+[ext_resource type="Texture2D" uid="uid://b36k420fywo3v" path="res://assets/textures/enemyRed3.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://daom3ots7lfgt" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[node name="Enemy" type="Area2D"]
+scale = Vector2(0.6, 0.6)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_md0e3")
+SPEED = 600
+hp = 2
+points = 200
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7p1mj")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -65)
+scale = Vector2(2.41667, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-51.6667, -3.33333, -25, -36.6667, -16.6667, -35, -8.33333, -41.6667, 6.66667, -41.6667, 16.6667, -35, 25, -35, 51.6667, -1.66667, 36.6667, 38.3333, 30, 38.3333, 30, 28.3333, 11.6667, 20, 8.33333, 30, -8.33333, 30, -11.6667, 20, -33.3333, 26.6667, -31.6667, 36.6667, -38.3333, 40)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
